@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银行开户服务 - 安全便捷</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --primary-hover: #357abd;
+            --secondary-color: #28a745;
+            --secondary-hover: #218838;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-bg: #2a2a2a;
+            --border-color: #444;
+            --text-dark: #f0f0f0;
+            --text-muted: #aaa;
+            --text-light: #fff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.7);
+            --border-radius: 10px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --bg-gradient: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #1a1a1a;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+            border: 1px solid #333;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            color: var(--text-light);
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid #333;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            color: #4a90e2;
+        }
+
+        .header p {
+            margin-top: 8px;
+            opacity: 0.9;
+            font-size: 14px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            color: #ddd;
+        }
+
+        .tabs {
+            display: flex;
+            background: #2a2a2a;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 18px 0;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            background: transparent;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        .tab.active {
+            color: #4a90e2;
+            background: #1a1a1a;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #4a90e2;
+            transition: var(--transition);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab.active::after {
+            width: 80%;
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(74, 144, 226, 0.1);
+            color: #4a90e2;
+        }
+
+        .tab.hidden {
+            display: none;
+        }
+
+        .form-container {
+            padding: 30px 25px;
+            background: #1a1a1a;
+            min-height: 400px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #444;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: #2a2a2a;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus {
+            border-color: #4a90e2;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .form-group input:disabled {
+            background: #333;
+            color: #888;
+            cursor: not-allowed;
+            border-style: dashed;
+        }
+
+        .form-group input::placeholder {
+            color: #666;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transform: translateX(-100%);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #357abd 0%, #2a6fc4 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(74, 144, 226, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn-secondary {
+            background: #2a2a2a;
+            color: #4a90e2;
+            border: 2px solid #4a90e2;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background: #4a90e2;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+            font-size: 18px;
+            padding: 18px;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #1e7e34 0%, #1c6e30 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(40, 167, 69, 0.5);
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 8px;
+            border-radius: 6px;
+        }
+
+        .btn-disabled {
+            background: #444;
+            color: #888;
+            cursor: not-allowed;
+            border: none;
+        }
+
+        .btn-disabled:hover {
+            transform: none;
+            box-shadow: none;
+            background: #444;
+        }
+
+        .btn:hover:not(.btn-disabled):not(.btn-success) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .dashboard {
+            text-align: center;
+            padding: 30px 25px;
+            background: #1a1a1a;
+        }
+
+        .dashboard h2 {
+            color: #4a90e2;
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .dashboard p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .account-info {
+            background: linear-gradient(135deg, #2a2a2a 0%, #333 100%);
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: left;
+            border-left: 4px solid #4a90e2;
+            box-shadow: var(--shadow);
+        }
+
+        .account-info p {
+            margin: 10px 0;
+            color: var(--text-dark);
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #444;
+        }
+
+        .account-info p:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .account-info p span {
+            font-weight: 700;
+            color: #4a90e2;
+            font-size: 16px;
+        }
+
+        .message {
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message.error {
+            background: rgba(220, 53, 69, 0.2);
+            color: #ff6b6b;
+            border-color: #dc3545;
+        }
+
+        .message.success {
+            background: rgba(40, 167, 69, 0.2);
+            color: #69f0ae;
+            border-color: #28a745;
+        }
+
+        .message.warning {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffd54f;
+            border-color: #ffc107;
+        }
+
+        .message.info {
+            background: rgba(23, 162, 184, 0.2);
+            color: #4dd0e1;
+            border-color: #17a2b8;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid #333;
+            background: #2a2a2a;
+        }
+
+        .footer a {
+            color: #4a90e2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+            color: #5ba3ff;
+        }
+
+        .security-notice {
+            background: linear-gradient(135deg, #2a2a2a 0%, #333 100%);
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            color: #aaa;
+            border-left: 4px solid #4a90e2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .security-notice::before {
+            content: '🔒';
+            font-size: 16px;
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            width: 100%;
+            max-width: 520px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s ease-out;
+            border: 1px solid #333;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            color: var(--text-light);
+            padding: 22px 25px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin: 0;
+            color: #4a90e2;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 28px 25px;
+            background: #1a1a1a;
+        }
+
+        .modal-footer {
+            padding: 18px 25px;
+            background: #2a2a2a;
+            border-top: 1px solid #333;
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-footer .btn {
+            margin-top: 0;
+            flex: 1;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #2a2a2a 0%, #333 100%);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 18px 0;
+            border: 1px solid #444;
+            box-shadow: var(--shadow);
+        }
+
+        .info-box h4 {
+            margin-bottom: 12px;
+            color: #4a90e2;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            margin: 8px 0;
+            color: var(--text-dark);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .info-box span {
+            font-weight: 700;
+            color: #69f0ae;
+            font-family: 'Courier New', monospace;
+            background: rgba(40, 167, 69, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .auto-generation-box {
+            background: linear-gradient(135deg, #2a2a2a 0%, #333 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 18px 0;
+            border: 1px solid #444;
+            box-shadow: var(--shadow);
+        }
+
+        .auto-generation-box h4 {
+            margin-bottom: 14px;
+            color: #69f0ae;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auto-generation-box p {
+            margin: 10px 0;
+            color: var(--text-dark);
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .auto-generation-box p:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .auto-generation-box span {
+            font-weight: 700;
+            color: #69f0ae;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 8px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 12px 8px;
+            font-size: 12px;
+            background: #2a2a2a;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+            border: 2px solid #444;
+        }
+
+        .step.active {
+            background: #4a90e2;
+            color: white;
+            border-color: #4a90e2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+        }
+
+        .step.completed {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step.active::after {
+            border-left-color: #4a90e2;
+        }
+
+        .step.completed::after {
+            border-left-color: #28a745;
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #1a1a1a;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #444;
+            border-top: 4px solid #4a90e2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading p {
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .step-2-info {
+            background: linear-gradient(135deg, #2a2a2a 0%, #333 100%);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 18px 0;
+            border-left: 4px solid #4a90e2;
+            box-shadow: var(--shadow);
+        }
+
+        .step-2-info h4 {
+            margin-bottom: 12px;
+            color: #4a90e2;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .step-2-info p {
+            margin: 8px 0;
+            color: var(--text-dark);
+            font-size: 14px;
+            line-height: 1.6;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .step-2-info p::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 0;
+                max-width: 100%;
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .form-container {
+                flex: 1;
+                overflow-y: auto;
+            }
+
+            .modal-content {
+                max-height: 85vh;
+                border-radius: 0;
+            }
+
+            .btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .step {
+                font-size: 11px;
+                padding: 10px 6px;
+            }
+        }
+
+        /* 图标样式 */
+        .icon {
+            font-size: 18px;
+            margin-right: 6px;
+        }
+
+        .success-icon {
+            color: #28a745;
+        }
+
+        .warning-icon {
+            color: #ffc107;
+        }
+
+        .error-icon {
+            color: #dc3545;
+        }
+
+        .info-icon {
+            color: #17a2b8;
+        }
+
+        /* 输入框图标 */
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon input {
+            padding-left: 45px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .slide-up {
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 状态指示器 */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.success {
+            background: rgba(40, 167, 69, 0.2);
+            color: #69f0ae;
+            border: 1px solid #28a745;
+        }
+
+        .status-badge.warning {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffd54f;
+            border: 1px solid #ffc107;
+        }
+
+        .status-badge.error {
+            background: rgba(220, 53, 69, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #dc3545;
+        }
+
+        /* 验证码显示样式 */
+        .verification-code-display {
+            font-family: 'Courier New', monospace;
+            font-size: 22px;
+            letter-spacing: 4px;
+            color: #4a90e2;
+            background: rgba(74, 144, 226, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 12px 0;
+            font-weight: bold;
+            border: 2px dashed #4a90e2;
+        }
+
+        .countdown {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* 按钮组 */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+            margin-top: 0;
+        }
+
+        /* 标签页内容区域 */
+        .tab-content {
+            min-height: 400px;
+        }
+
+        /* 高亮文本 */
+        .highlight {
+            background: rgba(74, 144, 226, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: #4a90e2;
+            border: 1px solid rgba(74, 144, 226, 0.3);
+        }
+
+        /* 成功动画 */
+        .success-animation {
+            animation: successPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 工具提示 */
+        .tooltip {
+            position: relative;
+            cursor: help;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4a90e2;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            font-weight: 500;
+            z-index: 100;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            bottom: 130%;
+        }
+
+        /* 信息卡片 */
+        .info-card {
+            background: linear-gradient(135deg, #2a2a2a 0%, #333 100%);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border: 1px solid #444;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h5 {
+            margin-bottom: 10px;
+            color: #4a90e2;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            margin: 6px 0;
+            color: var(--text-dark);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* 标签样式 */
+        .label-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 8px;
+        }
+
+        .label-tag.primary {
+            background: rgba(74, 144, 226, 0.1);
+            color: #4a90e2;
+            border: 1px solid rgba(74, 144, 226, 0.3);
+        }
+
+        .label-tag.success {
+            background: rgba(40, 167, 69, 0.1);
+            color: #69f0ae;
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .label-tag.warning {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffd54f;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        /* 分隔线 */
+        .divider {
+            height: 1px;
+            background: #444;
+            margin: 16px 0;
+        }
+
+        /* 成功标记 */
+        .success-check {
+            font-size: 24px;
+            color: #28a745;
+            margin: 10px 0;
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* 信息标签 */
+        .info-label {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #2a2a2a;
+            color: #aaa;
+            border: 1px solid #444;
+        }
+
+        /* 流程图样式 */
+        .flow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: #2a2a2a;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+
+        .flow-step {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            color: #888;
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '→';
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .flow-step.active {
+            color: #4a90e2;
+            font-weight: bold;
+            background: rgba(74, 144, 226, 0.1);
+            border-radius: 6px;
+        }
+
+        /* 按钮图标 */
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-icon::before {
+            content: attr(data-icon);
+            font-size: 16px;
+        }
+
+        /* 步骤详情 */
+        .step-detail {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 10px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .step-detail h6 {
+            color: #4a90e2;
+            font-size: 13px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .step-detail p {
+            color: var(--text-dark);
+            font-size: 12px;
+            line-height: 1.4;
+            margin: 4px 0;
+        }
+
+        /* 滚动浮起特效 */
+        .scroll-float {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .scroll-float.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-float:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.3);
+        }
+
+        /* 玻璃拟态效果 */
+        .glass-effect {
+            background: rgba(26, 26, 26, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 霓虹灯效果 */
+        .neon-text {
+            text-shadow: 0 0 5px #4a90e2, 0 0 10px #4a90e2, 0 0 15px #4a90e2;
+        }
+
+        /* 鼠标悬停发光效果 */
+        .hover-glow {
+            transition: all 0.3s ease;
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 15px rgba(74, 144, 226, 0.5);
+            border-color: #4a90e2;
+        }
+
+        /* 渐变边框 */
+        .gradient-border {
+            position: relative;
+            background: #1a1a1a;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #4a90e2, #28a745, #4a90e2);
+            border-radius: var(--border-radius);
+            z-index: -1;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="neon-text">银行开户服务</h1>
+            <p>安全 · 快捷 · 专业的金融体验</p>
+        </div>
+
+        <div class="tabs" id="tabs">
+            <div class="tab active" data-tab="login">登录</div>
+            <div class="tab" data-tab="register">注册</div>
+        </div>
+
+        <div class="form-container tab-content">
+            <!-- 登录表单 -->
+            <div id="login-form" class="form-section scroll-float">
+                <div class="security-notice">
+                    您的账户信息安全受银行级加密保护
+                </div>
+                <div id="login-message" class="message hidden"></div>
+                <div class="form-group input-with-icon">
+                    <label for="login-username">用户名/手机号/邮箱</label>
+                    <div class="input-icon">👤</div>
+                    <input type="text" id="login-username" placeholder="请输入用户名、8位手机号或邮箱">
+                    <div class="input-hint">支持用户名、8位手机号或已验证邮箱登录</div>
+                </div>
+                <div class="form-group input-with-icon">
+                    <label for="login-password">密码</label>
+                    <div class="input-icon">🔒</div>
+                    <input type="password" id="login-password" placeholder="请输入密码">
+                </div>
+                <button class="btn btn-primary hover-glow" id="login-btn">登录</button>
+                <div class="btn-group">
+                    <button class="btn btn-secondary btn-small" id="forgot-password-btn">忘记密码？</button>
+                </div>
+            </div>
+
+            <!-- 注册表单 -->
+            <div id="register-form" class="form-section hidden scroll-float">
+                <div class="security-notice">
+                    🔒 请确保填写真实信息，开户需实名认证
+                </div>
+
+                <!-- 注册步骤指示器 -->
+                <div class="step-indicator">
+                    <div class="step active" id="step1-indicator">1. 基本信息</div>
+                    <div class="step" id="step2-indicator">2. 邮箱验证</div>
+                    <div class="step" id="step3-indicator">3. 完成注册</div>
+                </div>
+
+                <div id="register-message" class="message hidden"></div>
+
+                <!-- 第一步：基本信息 -->
+                <div id="step1" class="step-content active">
+                    <div class="form-group input-with-icon">
+                        <label for="register-username">用户名</label>
+                        <div class="input-icon">👤</div>
+                        <input type="text" id="register-username" placeholder="设置用户名（4-20位）">
+                    </div>
+                    <div class="form-group input-with-icon">
+                        <label for="register-phone">手机号</label>
+                        <div class="input-icon">📱</div>
+                        <input type="tel" id="register-phone" placeholder="请输入8位数字手机号">
+                        <div class="input-hint">请输入8位数字手机号码</div>
+                    </div>
+                    <div class="form-group input-with-icon">
+                        <label for="register-email">电子邮箱</label>
+                        <div class="input-icon">📧</div>
+                        <input type="email" id="register-email" placeholder="请输入常用邮箱地址">
+                        <div class="input-hint">邮箱将用于接收验证码和账户通知</div>
+                    </div>
+                    <div class="form-group input-with-icon">
+                        <label for="register-password">密码</label>
+                        <div class="input-icon">🔑</div>
+                        <input type="password" id="register-password" placeholder="设置密码（6-20位）">
+                    </div>
+                    <div class="form-group input-with-icon">
+                        <label for="register-confirm">确认密码</label>
+                        <div class="input-icon">🔐</div>
+                        <input type="password" id="register-confirm" placeholder="请再次输入密码">
+                    </div>
+                    <button class="btn btn-primary hover-glow" id="next-step-btn">下一步</button>
+                </div>
+
+                <!-- 第二步：邮箱验证 -->
+                <div id="step2" class="step-content">
+                    <div class="info-box">
+                        <h4>📧 验证码已发送</h4>
+                        <p>发送至：<span class="highlight" id="email-display">您的邮箱</span></p>
+                        <p class="input-hint">请检查您的收件箱，验证码将在2分钟内有效</p>
+                        <div class="verification-code-display" id="verification-code">等待发送...</div>
+                        <div class="countdown" id="countdown">有效期：2:00</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="verification-input">输入验证码</label>
+                        <input type="text" id="verification-input" placeholder="请输入6位验证码" maxlength="6">
+                    </div>
+
+                    <button class="btn btn-primary hover-glow" id="verify-btn">验证并注册</button>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary btn-small" id="resend-btn">重新发送</button>
+                        <button class="btn btn-secondary btn-small" id="back-to-step1-btn">返回上一步</button>
+                    </div>
+                </div>
+
+                <!-- 第三步：完成注册 -->
+                <div id="step3" class="step-content">
+                    <div class="message success" style="margin-bottom: 20px;">
+                        ✅ 注册成功！请登录您的账户
+                    </div>
+                    <div class="info-box">
+                        <h4>🎉 账户已创建</h4>
+                        <p>您的账户已创建，但需要登录后才能开户。</p>
+                    </div>
+                    <button class="btn btn-primary hover-glow" id="go-to-login-btn">立即登录</button>
+                </div>
+            </div>
+
+            <!-- 登录后仪表盘 -->
+            <div id="dashboard" class="dashboard hidden scroll-float">
+                <h2>欢迎回来，<span id="welcome-username">用户</span>！</h2>
+                <p>您的账户已成功登录，现在可以申请开户服务。</p>
+
+                <div class="account-info">
+                    <p>
+                        <span>账户状态</span>
+                        <span id="account-status" class="status-badge warning">未开户</span>
+                    </p>
+                    <p>
+                        <span>邮箱状态</span>
+                        <span id="email-status" class="status-badge success">已验证</span>
+                    </p>
+                    <p>
+                        <span>账户类型</span>
+                        <span>个人账户</span>
+                    </p>
+                    <p>
+                        <span>开户时间</span>
+                        <span>待开户</span>
+                    </p>
+                </div>
+
+                <button class="btn btn-success hover-glow" id="open-account-btn">立即开户</button>
+                <button class="btn btn-secondary hover-glow" id="logout-btn">退出登录</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2023 银行在线服务 | <a href="#">服务条款</a> | <a href="#">隐私政策</a></p>
+            <p>如有疑问，请联系客服: <span class="highlight">400-888-8888</span></p>
+        </div>
+    </div>
+
+    <!-- 开户信息收集模态框 -->
+    <div id="open-account-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💳 开户信息填写</h3>
+                <button class="modal-close" id="close-modal-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="open-account-message" class="message hidden"></div>
+
+                <!-- 开户步骤指示器 -->
+                <div class="step-indicator">
+                    <div class="step active" id="open-step1-indicator">1. 输入快手号</div>
+                    <div class="step" id="open-step2-indicator">2. 确认信息</div>
+                    <div class="step" id="open-step3-indicator">3. 分配身份</div>
+                    <div class="step" id="open-step4-indicator">4. 完成开户</div>
+                </div>
+
+                <!-- 流程图 -->
+                <div class="flow-diagram">
+                    <div class="flow-step active" id="flow-step1">输入快手号</div>
+                    <div class="flow-step" id="flow-step2">确认信息</div>
+                    <div class="flow-step" id="flow-step3">分配身份</div>
+                    <div class="flow-step" id="flow-step4">完成开户</div>
+                </div>
+
+                <!-- 第一步：输入快手号 -->
+                <div id="open-step1" class="step-content active">
+                    <div class="step-detail">
+                        <h6>📝 第一步：输入快手号</h6>
+                        <p>请输入对方的快手号，用于关联账户</p>
+                    </div>
+
+                    <div class="form-group input-with-icon">
+                        <label for="kuaishou-id">对方快手号</label>
+                        <div class="input-icon">📱</div>
+                        <input type="text" id="kuaishou-id" placeholder="请输入对方的快手号">
+                        <div class="input-hint">请输入正确的快手号，用于后续身份分配</div>
+                    </div>
+
+                    <button class="btn btn-primary hover-glow" id="next-open-step-btn">下一步</button>
+                </div>
+
+                <!-- 第二步：确认信息 -->
+                <div id="open-step2" class="step-content">
+                    <div class="step-detail">
+                        <h6>🔍 第二步：确认快手号</h6>
+                        <p>请确认输入的快手号是否正确</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h5>📌 关联信息确认</h5>
+                        <p>快手号：<span class="highlight" id="display-kuaishou">-</span></p>
+                        <p class="input-hint">如果信息有误，请返回上一步修改</p>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="info-box">
+                        <h4>🎯 下一步说明</h4>
+                        <p>确认快手号后，系统将为您分配身份信息</p>
+                        <p class="input-hint">⚠️ 身份信息将在第三步生成</p>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" id="back-to-open-step1-btn">返回修改</button>
+                        <button class="btn btn-primary hover-glow" id="next-open-step2-btn">确认无误</button>
+                    </div>
+                </div>
+
+                <!-- 第三步：分配身份 -->
+                <div id="open-step3" class="step-content">
+                    <div class="step-detail">
+                        <h6>🔄 第三步：分配身份信息</h6>
+                        <p>点击按钮分配账户身份信息</p>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary btn-icon hover-glow" id="generate-identity-btn" data-icon="🔄">
+                            分配身份信息
+                        </button>
+                        <button class="btn btn-secondary" id="back-to-open-step2-btn">返回上一步</button>
+                    </div>
+
+                    <div id="identity-info" class="hidden" style="margin-top: 20px;">
+                        <div class="auto-generation-box">
+                            <h4>📋 已分配的账户身份</h4>
+                            <p>
+                                <span>姓名</span>
+                                <span id="generated-name">-</span>
+                            </p>
+                            <p>
+                                <span>身份证号</span>
+                                <span id="generated-id">-</span>
+                            </p>
+                            <p>
+                                <span>快手号</span>
+                                <span id="confirm-kuaishou">-</span>
+                            </p>
+                            <p>
+                                <span>分配时间</span>
+                                <span id="assign-time">-</span>
+                            </p>
+                        </div>
+
+                        <div class="info-box" style="margin-top: 15px;">
+                            <h4>💡 重要提示</h4>
+                            <p>请确认身份信息，确认后进入下一步开户</p>
+                        </div>
+
+                        <div class="btn-group" style="margin-top: 15px;">
+                            <button class="btn btn-primary hover-glow" id="next-open-step3-btn">确认身份，继续开户</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第四步：完成开户 -->
+                <div id="open-step4" class="step-content">
+                    <div class="step-detail">
+                        <h6>🔒 第四步：安全验证</h6>
+                        <p>输入登录密码完成开户</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h5>📌 开户信息汇总</h5>
+                        <p>姓名：<span id="final-name">-</span></p>
+                        <p>身份证：<span id="final-id">-</span></p>
+                        <p>快手号：<span id="final-kuaishou">-</span></p>
+                    </div>
+
+                    <div class="form-group input-with-icon" style="margin-top: 20px;">
+                        <label for="confirm-password">确认登录密码</label>
+                        <div class="input-icon">🔒</div>
+                        <input type="password" id="confirm-password" placeholder="请输入您的登录密码">
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" id="back-to-open-step3-btn">返回上一步</button>
+                        <button class="btn btn-success hover-glow" id="confirm-open-btn">确认开户</button>
+                    </div>
+                </div>
+
+                <!-- 开户成功页面 -->
+                <div id="open-step-success" class="step-content">
+                    <div class="success-check">✅</div>
+                    <div class="message success" style="margin-bottom: 20px;">
+                        开户成功！您的银行账户已创建
+                    </div>
+                    <div class="info-box success-animation">
+                        <h4>🎉 账户详情</h4>
+                        <p>
+                            <span>账户持有人</span>
+                            <span id="success-name">-</span>
+                        </p>
+                        <p>
+                            <span>身份证号</span>
+                            <span id="success-id">-</span>
+                        </p>
+                        <p>
+                            <span>快手号</span>
+                            <span id="success-kuaishou">-</span>
+                        </p>
+                        <p>
+                            <span>账户状态</span>
+                            <span class="status-badge success">已激活</span>
+                        </p>
+                        <p>
+                            <span>开户时间</span>
+                            <span id="success-time">-</span>
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary hover-glow" id="close-success-btn">完成</button>
+                </div>
+
+                <!-- 加载状态 -->
+                <div id="loading" class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>正在处理，请稍候...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-open-btn">取消开户</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟用户数据库（实际应用中应使用后端数据库）
+        let users = JSON.parse(localStorage.getItem('bankUsers')) || [];
+        let currentUser = null;
+        let registrationData = {};
+        let generatedCode = null;
+        let countdownInterval = null;
+        let countdownTime = 120; // 2分钟
+
+        // 开户相关变量
+        let openAccountData = {};
+
+        // DOM元素 - 主界面
+        const tabs = document.querySelectorAll('.tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const dashboard = document.getElementById('dashboard');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const openAccountBtn = document.getElementById('open-account-btn');
+        const loginMessage = document.getElementById('login-message');
+        const registerMessage = document.getElementById('register-message');
+        const welcomeUsername = document.getElementById('welcome-username');
+        const accountStatus = document.getElementById('account-status');
+        const emailStatus = document.getElementById('email-status');
+
+        // DOM元素 - 注册步骤相关
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step1Indicator = document.getElementById('step1-indicator');
+        const step2Indicator = document.getElementById('step2-indicator');
+        const step3Indicator = document.getElementById('step3-indicator');
+        const nextStepBtn = document.getElementById('next-step-btn');
+        const verifyBtn = document.getElementById('verify-btn');
+        const resendBtn = document.getElementById('resend-btn');
+        const backToStep1Btn = document.getElementById('back-to-step1-btn');
+        const goToLoginBtn = document.getElementById('go-to-login-btn');
+        const emailDisplay = document.getElementById('email-display');
+        const verificationCodeDisplay = document.getElementById('verification-code');
+        const verificationInput = document.getElementById('verification-input');
+        const countdownDisplay = document.getElementById('countdown');
+
+        // DOM元素 - 开户模态框
+        const openAccountModal = document.getElementById('open-account-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const cancelOpenBtn = document.getElementById('cancel-open-btn');
+        const openAccountMessage = document.getElementById('open-account-message');
+
+        // 开户步骤相关元素
+        const openStep1 = document.getElementById('open-step1');
+        const openStep2 = document.getElementById('open-step2');
+        const openStep3 = document.getElementById('open-step3');
+        const openStep4 = document.getElementById('open-step4');
+        const openStepSuccess = document.getElementById('open-step-success');
+        const openStep1Indicator = document.getElementById('open-step1-indicator');
+        const openStep2Indicator = document.getElementById('open-step2-indicator');
+        const openStep3Indicator = document.getElementById('open-step3-indicator');
+        const openStep4Indicator = document.getElementById('open-step4-indicator');
+        const nextOpenStepBtn = document.getElementById('next-open-step-btn');
+        const nextOpenStep2Btn = document.getElementById('next-open-step2-btn');
+        const nextOpenStep3Btn = document.getElementById('next-open-step3-btn');
+        const backToOpenStep1Btn = document.getElementById('back-to-open-step1-btn');
+        const backToOpenStep2Btn = document.getElementById('back-to-open-step2-btn');
+        const backToOpenStep3Btn = document.getElementById('back-to-open-step3-btn');
+        const generateIdentityBtn = document.getElementById('generate-identity-btn');
+        const confirmOpenBtn = document.getElementById('confirm-open-btn');
+        const closeSuccessBtn = document.getElementById('close-success-btn');
+        const loading = document.getElementById('loading');
+
+        // 流程图元素
+        const flowStep1 = document.getElementById('flow-step1');
+        const flowStep2 = document.getElementById('flow-step2');
+        const flowStep3 = document.getElementById('flow-step3');
+        const flowStep4 = document.getElementById('flow-step4');
+
+        // 开户表单字段
+        const kuaishouId = document.getElementById('kuaishou-id');
+        const confirmPassword = document.getElementById('confirm-password');
+
+        // 生成的信息显示
+        const generatedName = document.getElementById('generated-name');
+        const generatedId = document.getElementById('generated-id');
+        const displayKuaishou = document.getElementById('display-kuaishou');
+        const confirmKuaishou = document.getElementById('confirm-kuaishou');
+        const assignTime = document.getElementById('assign-time');
+        const identityInfo = document.getElementById('identity-info');
+
+        // 最终确认信息
+        const finalName = document.getElementById('final-name');
+        const finalId = document.getElementById('final-id');
+        const finalKuaishou = document.getElementById('final-kuaishou');
+
+        // 成功页面
+        const successName = document.getElementById('success-name');
+        const successId = document.getElementById('success-id');
+        const successKuaishou = document.getElementById('success-kuaishou');
+        const successTime = document.getElementById('success-time');
+
+        // 标签切换
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const tabName = tab.getAttribute('data-tab');
+                if (tabName === 'login') {
+                    loginForm.classList.remove('hidden');
+                    registerForm.classList.add('hidden');
+                    resetRegisterForm();
+                } else {
+                    loginForm.classList.add('hidden');
+                    registerForm.classList.remove('hidden');
+                    resetRegisterForm();
+                }
+
+                // 清除消息
+                hideMessages();
+            });
+        });
+
+        // 登录功能
+        loginBtn.addEventListener('click', () => {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!username || !password) {
+                showMessage(loginMessage, '请输入用户名和密码', 'error');
+                return;
+            }
+
+            // 模拟登录验证
+            const user = users.find(u =>
+                (u.username === username || u.phone === username || u.email === username) &&
+                u.password === password &&
+                u.emailVerified // 只能登录已验证邮箱的账户
+            );
+
+            if (user) {
+                if (!user.emailVerified) {
+                    showMessage(loginMessage, '邮箱尚未验证，请先验证邮箱', 'error');
+                    return;
+                }
+
+                currentUser = user;
+                showMessage(loginMessage, '登录成功！', 'success');
+                setTimeout(showDashboard, 1000);
+            } else {
+                showMessage(loginMessage, '用户名/邮箱/手机号或密码错误，或邮箱未验证', 'error');
+            }
+        });
+
+        // 第一步：下一步按钮
+        nextStepBtn.addEventListener('click', () => {
+            const username = document.getElementById('register-username').value.trim();
+            const phone = document.getElementById('register-phone').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+
+            // 验证输入
+            if (!username || !phone || !email || !password || !confirm) {
+                showMessage(registerMessage, '请填写所有必填项', 'error');
+                return;
+            }
+
+            if (username.length < 4 || username.length > 20) {
+                showMessage(registerMessage, '用户名长度应在4-20位之间', 'error');
+                return;
+            }
+
+            if (!/^\d{8}$/.test(phone)) {
+                showMessage(registerMessage, '请输入8位数字手机号', 'error');
+                return;
+            }
+
+            // 邮箱格式验证
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage(registerMessage, '请输入有效的邮箱地址', 'error');
+                return;
+            }
+
+            if (password.length < 6 || password.length > 20) {
+                showMessage(registerMessage, '密码长度应在6-20位之间', 'error');
+                return;
+            }
+
+            if (password !== confirm) {
+                showMessage(registerMessage, '两次输入的密码不一致', 'error');
+                return;
+            }
+
+            // 检查用户名、手机号或邮箱是否已存在
+            const exists = users.some(u =>
+                u.username === username || u.phone === phone || u.email === email
+            );
+
+            if (exists) {
+                showMessage(registerMessage, '用户名、手机号或邮箱已被注册', 'error');
+                return;
+            }
+
+            // 保存注册数据
+            registrationData = {
+                username,
+                phone,
+                email,
+                password
+            };
+
+            // 进入第二步：邮箱验证
+            goToStep2();
+        });
+
+        // 第二步：验证邮箱
+        verifyBtn.addEventListener('click', () => {
+            const userInput = verificationInput.value.trim();
+
+            if (!userInput) {
+                showMessage(registerMessage, '请输入验证码', 'error');
+                return;
+            }
+
+            if (userInput !== generatedCode) {
+                showMessage(registerMessage, '验证码错误，请重新输入', 'error');
+                return;
+            }
+
+            // 创建新用户
+            const newUser = {
+                ...registrationData,
+                emailVerified: true,
+                accountOpened: false,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('bankUsers', JSON.stringify(users));
+
+            // 进入第三步：完成注册
+            goToStep3();
+        });
+
+        // 重新发送验证码
+        resendBtn.addEventListener('click', () => {
+            if (countdownTime > 0) {
+                showMessage(registerMessage, '请等待倒计时结束后再重新发送', 'warning');
+                return;
+            }
+
+            sendVerificationCode();
+        });
+
+        // 返回第一步
+        backToStep1Btn.addEventListener('click', () => {
+            goToStep1();
+        });
+
+        // 完成注册，跳转到登录
+        goToLoginBtn.addEventListener('click', () => {
+            tabs[0].click(); // 切换到登录标签
+            document.getElementById('login-username').value = registrationData.email;
+            resetRegisterForm();
+        });
+
+        // 开户功能
+        openAccountBtn.addEventListener('click', () => {
+            if (!currentUser) return;
+
+            // 重置开户数据
+            resetOpenAccountData();
+
+            // 显示模态框
+            openAccountModal.classList.add('active');
+            showOpenStep1();
+        });
+
+        // 模态框关闭按钮
+        closeModalBtn.addEventListener('click', () => {
+            openAccountModal.classList.remove('active');
+            resetOpenAccountData();
+        });
+
+        // 取消开户
+        cancelOpenBtn.addEventListener('click', () => {
+            openAccountModal.classList.remove('active');
+            resetOpenAccountData();
+        });
+
+        // 第一步：下一步
+        nextOpenStepBtn.addEventListener('click', () => {
+            const kuaishou = kuaishouId.value.trim();
+
+            if (!kuaishou) {
+                showMessage(openAccountMessage, '请输入对方的快手号', 'error');
+                return;
+            }
+
+            // 保存快手号
+            openAccountData.kuaishouId = kuaishou;
+
+            // 显示快手号
+            displayKuaishou.textContent = kuaishou;
+
+            // 更新流程图
+            updateFlowDiagram(2);
+
+            // 进入第二步
+            showOpenStep2();
+        });
+
+        // 第二步：下一步
+        nextOpenStep2Btn.addEventListener('click', () => {
+            // 更新流程图
+            updateFlowDiagram(3);
+
+            // 进入第三步
+            showOpenStep3();
+        });
+
+        // 分配身份信息
+        generateIdentityBtn.addEventListener('click', () => {
+            // 生成示例姓名
+            const sampleNames = [
+                '张伟', '李娜', '王强', '刘洋', '陈静',
+                '赵明', '杨丽', '周杰', '吴敏', '徐磊',
+                '孙涛', '马丽', '朱辉', '胡霞', '郭伟',
+                '林芳', '黄勇', '罗浩', '郑洁', '谢军'
+            ];
+
+            const randomName = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+
+            // 生成身份证号：S + 4位数字 + (大写字母)
+            const randomNum = Math.floor(1000 + Math.random() * 9000); // 4位数字
+            const randomLetter = String.fromCharCode(65 + Math.floor(Math.random() * 26)); // A-Z
+            const idNumber = `S${randomNum}(${randomLetter})`;
+
+            // 保存数据
+            openAccountData.name = randomName;
+            openAccountData.idCard = idNumber;
+
+            // 显示分配时间
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            // 显示生成的信息
+            generatedName.textContent = randomName;
+            generatedId.textContent = idNumber;
+            confirmKuaishou.textContent = openAccountData.kuaishouId;
+            assignTime.textContent = timeStr;
+
+            // 显示身份信息区域
+            identityInfo.classList.remove('hidden');
+
+            showMessage(openAccountMessage, '身份信息已分配，请确认', 'success');
+        });
+
+        // 第三步：下一步
+        nextOpenStep3Btn.addEventListener('click', () => {
+            // 更新流程图
+            updateFlowDiagram(4);
+
+            // 显示最终确认信息
+            finalName.textContent = openAccountData.name;
+            finalId.textContent = openAccountData.idCard;
+            finalKuaishou.textContent = openAccountData.kuaishouId;
+
+            // 进入第四步
+            showOpenStep4();
+        });
+
+        // 第四步：确认开户
+        confirmOpenBtn.addEventListener('click', () => {
+            const password = confirmPassword.value;
+
+            if (!password) {
+                showMessage(openAccountMessage, '请输入登录密码', 'error');
+                return;
+            }
+
+            if (password !== currentUser.password) {
+                showMessage(openAccountMessage, '登录密码错误', 'error');
+                return;
+            }
+
+            // 显示加载状态
+            showLoading();
+
+            // 模拟开户过程
+            setTimeout(() => {
+                // 更新用户数据
+                currentUser.accountOpened = true;
+                currentUser.accountInfo = {
+                    name: openAccountData.name,
+                    idCard: openAccountData.idCard,
+                    kuaishouId: openAccountData.kuaishouId,
+                    openTime: new Date().toISOString()
+                };
+
+                // 更新用户数组
+                const userIndex = users.findIndex(u => u.username === currentUser.username);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                    localStorage.setItem('bankUsers', JSON.stringify(users));
+                }
+
+                // 更新仪表盘信息
+                accountStatus.textContent = '已开户';
+                accountStatus.className = 'status-badge success';
+
+                // 显示成功信息
+                hideLoading();
+                showOpenStepSuccess();
+            }, 2000);
+        });
+
+        // 成功页面完成按钮
+        closeSuccessBtn.addEventListener('click', () => {
+            openAccountModal.classList.remove('active');
+            resetOpenAccountData();
+        });
+
+        // 退出登录
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            dashboard.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+            tabs[0].classList.add('active');
+            tabs[1].classList.remove('active');
+
+            // 显示注册标签
+            tabs[1].classList.remove('hidden');
+
+            // 清空表单
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+
+            // 清除消息
+            hideMessages();
+
+            // 重置状态
+            accountStatus.textContent = '未开户';
+            accountStatus.className = 'status-badge warning';
+            emailStatus.textContent = '已验证';
+            emailStatus.className = 'status-badge success';
+        });
+
+        // 忘记密码（演示）
+        document.getElementById('forgot-password-btn').addEventListener('click', () => {
+            alert('忘记密码功能需要联系客服或通过手机验证码重置');
+        });
+
+        // 跳转到第二步：发送验证码
+        function goToStep2() {
+            step1.classList.remove('active');
+            step2.classList.add('active');
+            step3.classList.remove('active');
+
+            step1Indicator.classList.remove('active');
+            step1Indicator.classList.add('completed');
+            step2Indicator.classList.add('active');
+
+            // 显示邮箱地址
+            emailDisplay.textContent = registrationData.email;
+
+            // 发送验证码
+            sendVerificationCode();
+        }
+
+        // 跳转到第三步：完成注册
+        function goToStep3() {
+            step1.classList.remove('active');
+            step2.classList.remove('active');
+            step3.classList.add('active');
+
+            step2Indicator.classList.remove('active');
+            step2Indicator.classList.add('completed');
+            step3Indicator.classList.add('completed');
+
+            // 停止倒计时
+            stopCountdown();
+        }
+
+        // 返回第一步
+        function goToStep1() {
+            step1.classList.add('active');
+            step2.classList.remove('active');
+            step3.classList.remove('active');
+
+            step1Indicator.classList.add('active');
+            step1Indicator.classList.remove('completed');
+            step2Indicator.classList.remove('active');
+            step2Indicator.classList.remove('completed');
+            step3Indicator.classList.remove('completed');
+
+            // 停止倒计时
+            stopCountdown();
+
+            // 清除验证码输入
+            verificationInput.value = '';
+        }
+
+        // 重置注册表单
+        function resetRegisterForm() {
+            document.getElementById('register-username').value = '';
+            document.getElementById('register-phone').value = '';
+            document.getElementById('register-email').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('register-confirm').value = '';
+            verificationInput.value = '';
+
+            goToStep1();
+
+            // 清除消息
+            hideMessages();
+
+            // 清除注册数据
+            registrationData = {};
+            generatedCode = null;
+        }
+
+        // 重置开户数据
+        function resetOpenAccountData() {
+            kuaishouId.value = '';
+            confirmPassword.value = '';
+
+            openAccountData = {};
+
+            // 隐藏所有步骤内容
+            openStep1.classList.remove('active');
+            openStep2.classList.remove('active');
+            openStep3.classList.remove('active');
+            openStep4.classList.remove('active');
+            openStepSuccess.classList.remove('active');
+
+            // 重置步骤指示器
+            openStep1Indicator.classList.add('active');
+            openStep1Indicator.classList.remove('completed');
+            openStep2Indicator.classList.remove('active');
+            openStep2Indicator.classList.remove('completed');
+            openStep3Indicator.classList.remove('active');
+            openStep3Indicator.classList.remove('completed');
+            openStep4Indicator.classList.remove('active');
+            openStep4Indicator.classList.remove('completed');
+
+            // 重置流程图
+            updateFlowDiagram(1);
+
+            // 重置显示内容
+            displayKuaishou.textContent = '-';
+            generatedName.textContent = '-';
+            generatedId.textContent = '-';
+            confirmKuaishou.textContent = '-';
+            assignTime.textContent = '-';
+            finalName.textContent = '-';
+            finalId.textContent = '-';
+            finalKuaishou.textContent = '-';
+            successName.textContent = '-';
+            successId.textContent = '-';
+            successKuaishou.textContent = '-';
+            successTime.textContent = '-';
+
+            // 隐藏身份信息区域
+            identityInfo.classList.add('hidden');
+
+            // 隐藏消息
+            openAccountMessage.classList.add('hidden');
+        }
+
+        // 更新流程图
+        function updateFlowDiagram(step) {
+            // 重置所有步骤
+            [flowStep1, flowStep2, flowStep3, flowStep4].forEach(stepEl => {
+                stepEl.classList.remove('active');
+            });
+
+            // 激活当前步骤
+            if (step === 1) flowStep1.classList.add('active');
+            if (step === 2) flowStep2.classList.add('active');
+            if (step === 3) flowStep3.classList.add('active');
+            if (step === 4) flowStep4.classList.add('active');
+        }
+
+        // 显示开户第一步
+        function showOpenStep1() {
+            openStep1.classList.add('active');
+            openStep1Indicator.classList.add('active');
+        }
+
+        // 显示开户第二步
+        function showOpenStep2() {
+            openStep1.classList.remove('active');
+            openStep2.classList.add('active');
+
+            openStep1Indicator.classList.remove('active');
+            openStep1Indicator.classList.add('completed');
+            openStep2Indicator.classList.add('active');
+
+            openAccountMessage.classList.add('hidden');
+        }
+
+        // 显示开户第三步
+        function showOpenStep3() {
+            openStep2.classList.remove('active');
+            openStep3.classList.add('active');
+
+            openStep2Indicator.classList.remove('active');
+            openStep2Indicator.classList.add('completed');
+            openStep3Indicator.classList.add('active');
+
+            openAccountMessage.classList.add('hidden');
+        }
+
+        // 显示开户第四步
+        function showOpenStep4() {
+            openStep3.classList.remove('active');
+            openStep4.classList.add('active');
+
+            openStep3Indicator.classList.remove('active');
+            openStep3Indicator.classList.add('completed');
+            openStep4Indicator.classList.add('active');
+
+            openAccountMessage.classList.add('hidden');
+        }
+
+        // 显示开户成功
+        function showOpenStepSuccess() {
+            openStep4.classList.remove('active');
+            openStepSuccess.classList.add('active');
+
+            openStep4Indicator.classList.remove('active');
+            openStep4Indicator.classList.add('completed');
+
+            // 显示成功信息
+            successName.textContent = openAccountData.name;
+            successId.textContent = openAccountData.idCard;
+            successKuaishou.textContent = openAccountData.kuaishouId;
+
+            // 显示开户时间
+            const now = new Date();
+            successTime.textContent = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+
+        // 发送验证码（模拟）
+        function sendVerificationCode() {
+            // 生成6位数字验证码
+            generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
+
+            // 模拟发送邮件（实际应用中这里会调用后端API发送邮件）
+            verificationCodeDisplay.textContent = `验证码: ${generatedCode}`;
+            verificationCodeDisplay.style.color = '#4a90e2';
+
+            showMessage(registerMessage, '验证码已发送至您的邮箱，请查收', 'success');
+
+            // 开始倒计时
+            startCountdown();
+
+            // 在实际应用中，这里会显示一个模态框，显示验证码（仅用于开发测试）
+            if (confirm(`模拟邮件发送成功！\n\n验证码: ${generatedCode}\n\n(在实际应用中，验证码会发送到您的邮箱) `)) {
+                console.log(`验证码已发送到: ${registrationData.email}`);
+            }
+        }
+
+        // 开始倒计时
+        function startCountdown() {
+            countdownTime = 120; // 2分钟
+            updateCountdownDisplay();
+
+            countdownInterval = setInterval(() => {
+                countdownTime--;
+                updateCountdownDisplay();
+
+                if (countdownTime <= 0) {
+                    stopCountdown();
+                    verificationCodeDisplay.textContent = '验证码已过期，请重新发送';
+                    verificationCodeDisplay.style.color = '#dc3545';
+                }
+            }, 1000);
+        }
+
+        // 停止倒计时
+        function stopCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+        }
+
+        // 更新倒计时显示
+        function updateCountdownDisplay() {
+            const minutes = Math.floor(countdownTime / 60);
+            const seconds = countdownTime % 60;
+            countdownDisplay.textContent = `有效期：${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            if (countdownTime < 30) {
+                countdownDisplay.style.color = '#dc3545';
+            } else {
+                countdownDisplay.style.color = '#aaa';
+            }
+        }
+
+        // 显示仪表盘
+        function showDashboard() {
+            loginForm.classList.add('hidden');
+            registerForm.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+
+            // 隐藏注册标签
+            tabs[1].classList.add('hidden');
+
+            welcomeUsername.textContent = currentUser.username;
+
+            if (currentUser.accountOpened) {
+                accountStatus.textContent = '已开户';
+                accountStatus.className = 'status-badge success';
+            } else {
+                accountStatus.textContent = '未开户';
+                accountStatus.className = 'status-badge warning';
+            }
+
+            if (currentUser.emailVerified) {
+                emailStatus.textContent = '已验证';
+                emailStatus.className = 'status-badge success';
+            } else {
+                emailStatus.textContent = '未验证';
+                emailStatus.className = 'status-badge error';
+            }
+        }
+
+        // 显示消息
+        function showMessage(element, text, type) {
+            element.textContent = text;
+            element.className = `message ${type}`;
+            element.classList.remove('hidden');
+
+            // 3秒后自动隐藏成功消息
+            if (type === 'success') {
+                setTimeout(() => {
+                    element.classList.add('hidden');
+                }, 3000);
+            }
+        }
+
+        // 隐藏所有消息
+        function hideMessages() {
+            loginMessage.classList.add('hidden');
+            registerMessage.classList.add('hidden');
+        }
+
+        // 显示加载状态
+        function showLoading() {
+            loading.classList.add('active');
+            openStep4.classList.remove('active');
+        }
+
+        // 隐藏加载状态
+        function hideLoading() {
+            loading.classList.remove('active');
+        }
+
+        // 滚动浮起特效
+        function setupScrollFloat() {
+            const floatElements = document.querySelectorAll('.scroll-float');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            floatElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // 页面加载时检查是否有已登录用户
+        window.addEventListener('load', () => {
+            setupScrollFloat();
+        });
+
+        // 添加键盘快捷键支持
+        document.addEventListener('keydown', (e) => {
+            // Enter键提交表单
+            if (e.key === 'Enter') {
+                // 判断当前可见的表单
+                if (!loginForm.classList.contains('hidden')) {
+                    if (document.activeElement.tagName === 'INPUT') {
+                        e.preventDefault();
+                        loginBtn.click();
+                    }
+                }
+            }
+
+            // ESC键关闭模态框
+            if (e.key === 'Escape') {
+                if (openAccountModal.classList.contains('active')) {
+                    openAccountModal.classList.remove('active');
+                    resetOpenAccountData();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
